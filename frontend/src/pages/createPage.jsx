@@ -1,11 +1,11 @@
-import React from 'react'
+import CreateNote from "../components/CreateNote/CreateNote"
 
-const createPage = () => {
+const Create = () => {
   return (
     <div>
-      
+      <CreateNote />
     </div>
   )
 }
 
-export default createPage
+export default Create

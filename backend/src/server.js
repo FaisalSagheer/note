@@ -3,6 +3,7 @@ import router from '../src/routes/notesRoute.js'
 import { ConnectDB } from '../config/db.js'
 import dotenv from 'dotenv';
 import rateLimiter from './middleware/rateLimiter.js';
+import cors from 'cors';
 
 dotenv.config();
 
@@ -10,6 +11,9 @@ const app = express()
 const port = process.env.PORT || 5001
 
 // MiddleWare
+app.use(cors({
+  origin:'http://localhost:5173'
+}))
 app.use(express.json())
 app.use(rateLimiter)
 app.use('/api/notes', router)
