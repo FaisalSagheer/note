@@ -12,12 +12,13 @@ const port = process.env.PORT || 5000
 
 // MiddleWare
 app.use(cors({
-  origin:true
+  origin: true
 }))
 app.use(express.json())
 app.use(rateLimiter)
 app.use('/api/notes', router)
-if(process.env.NODE_ENV !== 'production'){
+module.exports = app;
+if (process.env.NODE_ENV !== 'production') {
   ConnectDB().then(() => {
     app.listen(port, () => {
       console.log(`App listening on port ${port}`)
