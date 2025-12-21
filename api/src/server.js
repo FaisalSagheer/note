@@ -12,9 +12,7 @@ const port = process.env.PORT || 5000
 
 // MiddleWare
 app.use(cors({
-  origin:['http://localhost:4173','https://note-gamma-red.vercel.app/'],
-  methods:["GET","POST","DELETE","PUT"],
-  credentials:true
+  origin:true
 }))
 app.use(express.json())
 app.use(rateLimiter)
