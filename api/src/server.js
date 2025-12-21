@@ -19,7 +19,6 @@ app.use(cors({
 app.use(express.json())
 app.use(rateLimiter)
 app.use('/api/notes', router)
-module.exports = app
 if(process.env.NODE_ENV !== 'production'){
   ConnectDB().then(() => {
     app.listen(port, () => {
