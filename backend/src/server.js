@@ -12,7 +12,9 @@ const port = process.env.PORT || 3000
 
 // MiddleWare
 app.use(cors({
-  origin:'https://note-sable-nine.vercel.app/'
+  origin:'*',
+  methods:["GET","POST","DELETE","PATCH","OPTIONS"],
+  credentials:true
 }))
 app.use(express.json())
 app.use(rateLimiter)
