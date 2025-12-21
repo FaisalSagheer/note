@@ -12,7 +12,7 @@ const port = process.env.PORT || 5000
 
 // MiddleWare
 app.use(cors({
-  origin:['http://localhost:5173','https://note-gamma-red.vercel.app/'],
+  origin:['http://localhost:4173','https://note-gamma-red.vercel.app/'],
   methods:["GET","POST","DELETE","PUT"],
   credentials:true
 }))
