@@ -8,21 +8,23 @@ import cors from 'cors';
 dotenv.config();
 
 const app = express()
-const port = process.env.PORT || 3000
+const port = process.env.PORT || 5000
 
 // MiddleWare
 app.use(cors({
-  origin:'*',
-  methods:["GET","POST","DELETE","PATCH","OPTIONS"],
+  origin:['http://localhost:5173', 'https://note-sable-nine.vercel.app/'],
+  methods:["GET","POST","DELETE","PUT"],
   credentials:true
 }))
 app.use(express.json())
 app.use(rateLimiter)
 app.use('/api/notes', router)
-
-ConnectDB().then(() => {
-  app.listen(port, () => {
-    console.log(`App listening on port ${port}`)
+module.exports = app
+if(process.env.NODE_ENV !== 'production'){
+  ConnectDB().then(() => {
+    app.listen(port, () => {
+      console.log(`App listening on port ${port}`)
+    })
   })
-})
+}
 
