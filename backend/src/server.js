@@ -8,11 +8,11 @@ import cors from 'cors';
 dotenv.config();
 
 const app = express()
-const port = process.env.PORT || 5001
+const port = process.env.PORT || 3000
 
 // MiddleWare
 app.use(cors({
-  origin:'https://note-hazel-omega.vercel.app/'
+  origin:'https://note-sable-nine.vercel.app/'
 }))
 app.use(express.json())
 app.use(rateLimiter)
